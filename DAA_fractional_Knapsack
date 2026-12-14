@@ -1,4 +1,3 @@
-
 def fractional_knapsack(values, weights, capacity):
     items = sorted(
         zip(values, weights),
@@ -22,11 +21,23 @@ def fractional_knapsack(values, weights, capacity):
     return total_profit
 
 
-values = [60, 100, 120]
-weights = [10, 20, 30]
-capacity = 50
+# Main program
+n = int(input("Enter number of items: "))
+
+values = list(map(int, input("Enter item values: ").split()))
+weights = list(map(int, input("Enter item weights: ").split()))
+
+capacity = int(input("Enter knapsack capacity: "))
 
 profit = fractional_knapsack(values, weights, capacity)
 
 print("Maximum profit:", profit)
 
+
+//output
+//Enter number of items: 3
+//Enter item values: 60 100 120
+//Enter item weights: 10 20 30
+//Enter knapsack capacity: 50
+
+//Maximum profit: 240.0
