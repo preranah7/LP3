@@ -1,6 +1,6 @@
-
 import heapq
 from itertools import count
+
 
 def huffman_codes(freq):
     serial = count()
@@ -37,16 +37,49 @@ def huffman_codes(freq):
     return codes
 
 
-frequency = {
-    'a': 5,
-    'b': 9,
-    'c': 12,
-    'd': 13,
-    'e': 16,
-    'f': 45
-}
+# Main program
+n = int(input("Enter number of characters: "))
+
+frequency = {}
+
+for i in range(n):
+    character = input("Enter character: ").strip()
+    freq = int(input("Enter frequency: "))
+    frequency[character] = freq
 
 codes = huffman_codes(frequency)
 
+print("\nHuffman Codes:")
 for char, code in sorted(codes.items()):
     print(char, "->", code)
+
+
+
+//Output
+//Enter number of characters: 6
+
+//Enter character: a
+//Enter frequency: 5
+
+//Enter character: b
+//Enter frequency: 9
+
+//Enter character: c
+//Enter frequency: 12
+
+//Enter character: d
+//Enter frequency: 13
+
+//Enter character: e
+//Enter frequency: 16
+
+//Enter character: f
+//Enter frequency: 45
+
+//Huffman Codes:
+//a -> 1100
+//b -> 1101
+//c -> 100
+//d -> 101
+//e -> 111
+//f -> 0
