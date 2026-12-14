@@ -1,0 +1,113 @@
+
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract StudentData {
+
+    struct Student {
+        uint256 rollNo;
+        string name;
+        uint256 marks;
+    }
+
+    Student[] public students;
+
+    event StudentCreated(uint256 rollNo, string name, uint256 marks);
+    event StudentUpdated(uint256 rollNo);
+    event StudentDeleted(uint256 rollNo);
+    event FallbackCalled(address caller, uint256 value, bytes data);
+
+    // Create a student record
+    function createStudent(
+        uint256 _rollNo,
+        string calldata _name,
+        uint256 _marks
+    ) external {
+        for (uint256 i = 0; i < students.length; i++) {
+            require(students[i].rollNo != _rollNo, "Roll number already exists");
+        }
+
+        students.push(Student(_rollNo, _name, _marks));
+        emit StudentCreated(_rollNo, _name, _marks);
+    }
+
+    // Read student details
+    function getStudent(uint256 _rollNo)
+        external
+        view
+        returns (uint256, string memory, uint256)
+    {
+        for (uint256 i = 0; i < students.length; i++) {
+            if (students[i].rollNo == _rollNo) {
+                Student storage s = students[i];
+                return (s.rollNo, s.name, s.marks);
+            }
+        }
+
+        revert("Student not found");
+    }
+
+    // Update student details
+    function updateStudent(
+        uint256 _rollNo,
+        string calldata _newName,
+        uint256 _newMarks
+    ) external {
+        for (uint256 i = 0; i < students.length; i++) {
+            if (students[i].rollNo == _rollNo) {
+                students[i].name = _newName;
+                students[i].marks = _newMarks;
+                emit StudentUpdated(_rollNo);
+                return;
+            }
+        }
+
+        revert("Student not found");
+    }
+
+    // Delete student details
+    function deleteStudent(uint256 _rollNo) external {
+        for (uint256 i = 0; i < students.length; i++) {
+            if (students[i].rollNo == _rollNo) {
+                students[i] = students[students.length - 1];
+                students.pop();
+                emit StudentDeleted(_rollNo);
+                return;
+            }
+        }
+
+        revert("Student not found");
+    }
+
+    // Return the number of student records
+    function getStudentCount() external view returns (uint256) {
+        return students.length;
+    }
+
+    // Check the student's result
+    function checkResult(uint256 _marks) external pure returns (string memory) {
+        if (_marks >= 40) {
+            return "Pass";
+        } else {
+            return "Fail";
+        }
+    }
+
+    // Fallback function for unmatched function calls
+    fallback() external payable {
+        emit FallbackCalled(msg.sender, msg.value, msg.data);
+    }
+}
+
+
+//Follow these steps:
+//1. Open Remix IDE in Firefox or Chrome on Ubuntu.
+//2. Click File Explorer.
+//3. Create a new file named StudentData.sol.
+//4. Paste your entire Solidity code.
+//5. Open the Solidity Compiler tab.
+//6. Select compiler version 0.8.20.
+//7. Click Compile StudentData.sol.
+//8. Open the Deploy & Run Transactions tab.
+//9. Select Remix VM as the environment.
+//10. Select StudentData and click Deploy.
