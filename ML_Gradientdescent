@@ -1,6 +1,9 @@
+# Gradient Descent Algorithm
+
 x = 2.0
-learning_rate = 0.1
-iterations = 100
+
+learning_rate = float(input("Enter learning rate: "))
+iterations = int(input("Enter number of iterations: "))
 
 for i in range(iterations):
     gradient = 2 * (x + 3)
@@ -10,3 +13,10 @@ y = (x + 3) ** 2
 
 print("Minimum value of x:", round(x, 6))
 print("Minimum value of y:", round(y, 10))
+
+
+//output
+//Enter learning rate: 0.1
+//Enter number of iterations: 100
+//Minimum value of x: -3.0
+//Minimum value of y: 0.0
